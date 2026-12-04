@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-blob: blob 7s infinite;
+  --animate-fade-in-up: fadeInUp 0.5s ease-out;
+
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1)
+    }
+
+    33% {
+      transform: translate(30px, -50px) scale(1.1)
+    }
+
+    66% {
+      transform: translate(-20px, 20px) scale(0.9)
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1)
+    }
+  }
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px)
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0)
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-blue-500/20 overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-xl border border-slate-200/60 shadow-xl shadow-slate-200/50;
+  }
+
+  .glass-input {
+    @apply bg-white/50 border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all placeholder:text-slate-400 text-slate-800 bg-white;
+  }
+
+  .glass-button {
+    @apply bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold rounded-xl px-4 py-3 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-500/25;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600;
+  }
+}
+
+@media print {
+  @page {
+    margin: 15mm;
+    size: A4;
+  }
+
+  nav,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body {
+    background-color: white !important;
+    color: #0f172a !important;
+  }
+
+  .glass-panel {
+    border: 1px solid #e2e8f0 !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .w-full {
+    width: 100% !important;
+  }
+
+  .max-w-5xl {
+    max-width: 100% !important;
+  }
+}
